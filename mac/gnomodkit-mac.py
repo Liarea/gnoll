@@ -12,6 +12,7 @@ Targets:
   mod:all    build and install every mod
   install    full install into a clean app: sdk + loader + mod:all
   uninstall  restore the original exe and remove all Gnoll files
+  release    build dist/GnollInstaller-mac.zip (self-contained installer app)
   run        launch the modded app (foreground)
   clean      remove mac build staging
 
@@ -349,6 +350,58 @@ def target_uninstall():
     log("Gnoll files removed (kept 'Gnoll Mods' directory; delete manually if unwanted)")
 
 
+def target_release():
+    """Assemble dist/GnollInstaller.app + zip. Requires a configured app
+    with loader+mods installed (run `install` first) -- mods are harvested
+    from it; game-derived files are NEVER included."""
+    macos = app_macos_dir()
+    dist = os.path.join(MAC_DIR, "dist")
+    shutil.rmtree(dist, ignore_errors=True)
+    payload = os.path.join(dist, "payload")
+    os.makedirs(os.path.join(payload, "loader"))
+
+    log("Publishing GnollPrep (self-contained, arm64 + x64)")
+    prep_proj = os.path.join(MAC_DIR, "tools", "GnollPrep", "GnollPrep.csproj")
+    for rid, out in [("osx-arm64", "GnollPrep-arm64"), ("osx-x64", "GnollPrep-x64")]:
+        outdir = os.path.join(MAC_DIR, "tools", "GnollPrep", "publish", rid)
+        r = run(["dotnet", "publish", "-c", "Release", "-r", rid,
+                 "--self-contained", "-p:PublishSingleFile=true",
+                 "-o", outdir, prep_proj])
+        if r.returncode != 0:
+            die(f"GnollPrep publish failed for {rid}")
+        shutil.copy2(os.path.join(outdir, "GnollPrep"), os.path.join(payload, out))
+
+    log("Harvesting loader + mods from configured app")
+    for f in ["GnollBoot.exe", "GnollModLoader.dll", "0Harmony.dll",
+              "MoonSharp.Interpreter.dll", "Newtonsoft.Json.dll"]:
+        shutil.copy2(os.path.join(macos, f), os.path.join(payload, "loader"))
+    enabled_src = os.path.join(macos, "Gnoll Mods", "enabled")
+    if not os.path.isdir(enabled_src):
+        die("No mods installed in the configured app; run `install` first")
+    shutil.copytree(enabled_src, os.path.join(payload, "Gnoll Mods", "enabled"))
+
+    log("Compiling GnollInstaller.app")
+    app = os.path.join(dist, "GnollInstaller.app")
+    r = run(["osacompile", "-o", app,
+             os.path.join(MAC_DIR, "installer", "GnollInstaller.applescript")])
+    if r.returncode != 0:
+        die("osacompile failed")
+    res = os.path.join(app, "Contents", "Resources")
+    for f in ["install.sh", "uninstall.sh"]:
+        shutil.copy2(os.path.join(MAC_DIR, "installer", f), res)
+        os.chmod(os.path.join(res, f), 0o755)
+    shutil.move(payload, os.path.join(res, "payload"))
+    for f in ["GnollPrep-arm64", "GnollPrep-x64"]:
+        os.chmod(os.path.join(res, "payload", f), 0o755)
+
+    log("Zipping")
+    zip_path = os.path.join(dist, "GnollInstaller-mac.zip")
+    r = run(["ditto", "-c", "-k", "--keepParent", app, zip_path])
+    if r.returncode != 0:
+        die("zip failed")
+    log(f"Release ready: {zip_path}")
+
+
 def target_clean():
     shutil.rmtree(os.path.join(MAC_DIR, "build"), ignore_errors=True)
     log("staging cleaned")
@@ -382,6 +435,8 @@ def main():
             target_mod_all(namemap)
         elif t == "uninstall":
             target_uninstall()
+        elif t == "release":
+            target_release()
         elif t == "run":
             target_run()
         elif t == "clean":
