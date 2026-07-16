@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net45</TargetFramework>
+    <OutputType>Library</OutputType>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>GnollModLoader</AssemblyName>
+    <RootNamespace>GnollModLoader</RootNamespace>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <DebugType>none</DebugType>
+    <AssetTargetFallback>$(AssetTargetFallback);portable-net4+sl5+wp8+win8;net40;net35</AssetTargetFallback>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="Lib.Harmony" Version="2.2.2" />
+    <PackageReference Include="MoonSharp" Version="2.0.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.2" />
+    <Reference Include="Gnomoria">
+      <HintPath>..\sdk\Gnomoria.exe</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="gnomorialib">
+      <HintPath>..\sdk\gnomorialib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="FNA">
+      <HintPath>$(HOME)\Library\Application Support\Steam\steamapps\common\Gnomoria\Gnomoria copy.app\Contents\MacOS\FNA.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

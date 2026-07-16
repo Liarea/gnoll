@@ -1,0 +1,84 @@
+{
+  "default": {
+    "GnomanEmpire.Instance.world_0": "GnomanEmpire.Instance.World",
+    "GnomanEmpire.Instance.gameDefs_0": "GnomanEmpire.Instance.GameDefs",
+    "GnomanEmpire.Instance.guiManager_0": "GnomanEmpire.Instance.GuiManager",
+    "GnomanEmpire.Instance.loadScreen_0": "GnomanEmpire.Instance.mLoadScreen",
+    "GuiManager.InGameHUD_0": "GuiManager.HUD",
+    "GClass0_0": "HUD",
+    "gclass0_0": "mHUD",
+    "Prop_0": "Items",
+    "GClass0": "HUD",
+    "controlsList_1": "ControlsList"
+  },
+  "mods": {
+    "BuildListCache": {
+      "constructionPanel_0": "mConstructionPanel",
+      "list_0": "mConstructionIDs",
+      "method_45": "Build"
+    },
+    "Challenges": {
+      "gameMode_0": "mDifficulty",
+      "hashSet_0": "mDisallowedRaces",
+      "int_0": "mMetalDepth",
+      "int_1": "mMetalAmount",
+      "method_39": "CreateButton",
+      "panel_0": "mControlPanel",
+      "method_40": "CreateButton",
+      "glass.panel_0": "glass.mTopPanel"
+    },
+    "FasterEntityProcessing": {
+      "list_1": "mUpdateList"
+    },
+    "FixDisableNewGameModdedMobs": {
+      "hashSet_0": "mDisallowedRaces"
+    },
+    "FixResourcePileDeath": {
+      "list_5": "mDeleteList",
+      "method_7": "ProcessDeletionList",
+      "method_9": "Delete"
+    },
+    "HigherZoom": {
+      "int_0": "mDesiredZoom",
+      "float_0": "mZoom",
+      "float_1": "mZoomLevels"
+    },
+    "ImportExportTrackedItemsMod": {
+      "dictionary_0": "mAllowedMaterials",
+      "itemGroup_0": "mAllowedItems",
+      "list_0": "items"
+    },
+    "MantRaidFpsBoost": {
+      "dictionary_1": "mMembers"
+    },
+    "MarketStallFasterScroll": {
+      "list_0": "mPanels",
+      "clipBox_0": "ClientArea"
+    },
+    "MarketStallSellFilters": {
+      "characterHistory_0": "mHistory",
+      "dictionary_1": "mMembers",
+      "clipBox_0": "ClientArea",
+      "((TabbedWindow)window).list_0": "((TabbedWindow)window).mPanels",
+      "stallTraderUI.list_0": "stallTraderUI.mStockedGoods",
+      "tradePanelUI_2": "mYourStock",
+      "((TabbedWindow)marketStallUI).list_0": "((TabbedWindow)marketStallUI).mPanels"
+    },
+    "SeasonalChange": {
+      "method_12": "ReadSpriteDefs",
+      "method_81": "LoadTexture",
+      "dictionary_4": "mSourceTextures"
+    },
+    "TrackedItemsSizeLimitMod": {
+      "panel_0": "mTopPanel",
+      "clipBox_0": "ClientArea",
+      "((Game.GUI.TabbedWindow)inGameHUD.ActiveWindow).list_0": "((Game.GUI.TabbedWindow)inGameHUD.ActiveWindow).mPanels",
+      "listBox_0": "mGroupBox"
+    },
+    "IdleTrackerMod": {
+      "manager_0": "Manager",
+      "margins_0": "Margins"
+    }
+  },
+  "skip": {}
+}

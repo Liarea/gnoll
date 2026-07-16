@@ -16,6 +16,12 @@ Gnoll is a package or packaging of a group of tools that allows building, loadin
 
 **Installer** is the packaging that is released and is responsible for applying the patches, installing the modloader and the mods.
 
+## macOS
+
+Gnoll also runs natively on the official Mac version of Gnomoria (the FNA
+build shipped on Steam) -- no Wine or Windows toolchain needed. See
+[mac/README.md](mac/README.md).
+
 ## Installing via Installer (the suggested way)
 Take a look in here: [Installation via Installer](../../wiki/Installation-via-the-Installer)
 

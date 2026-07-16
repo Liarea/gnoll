@@ -1,0 +1,12 @@
+# build staging and outputs
+build/
+dist/
+**/bin/
+**/obj/
+
+# publicized/retyped game assemblies -- derivatives of the game binary,
+# never commit or redistribute these
+sdk/
+
+# machine-specific config
+gnomodkit-mac.json
